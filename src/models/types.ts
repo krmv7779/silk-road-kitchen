@@ -1,5 +1,7 @@
 // Types follow the class diagram in docs/uml/class-diagram.png
 
+import { minusMinutes } from "@/utils/dates";
+
 export type MenuItem = {
   id: string;
   name: string;
@@ -30,6 +32,7 @@ export type Booking = {
   time: string; // "HH:MM"
   guests: number;
   status: BookingStatus;
+  preOrder?: PreOrder; // at most one
 };
 
 // Table.isFree(date, time) from the class diagram
@@ -46,4 +49,30 @@ export function confirm(booking: Booking): Booking {
 
 export function cancel(booking: Booking): Booking {
   return { ...booking, status: "cancelled" };
+}
+
+export type OrderItem = {
+  menuItem: MenuItem;
+  quantity: number;
+};
+
+// A PreOrder belongs to one Booking (composition): it is stored inside the booking.
+export type PreOrder = {
+  items: OrderItem[]; // one or more
+};
+
+// OrderItem.subtotal()
+export function subtotal(item: OrderItem): number {
+  return item.menuItem.price * item.quantity;
+}
+
+// PreOrder.total()
+export function total(preOrder: PreOrder): number {
+  return preOrder.items.reduce((sum, item) => sum + subtotal(item), 0);
+}
+
+// PreOrder.cookingStartTime(): booking time minus the longest preparation time
+export function cookingStartTime(preOrder: PreOrder, bookingTime: string): string {
+  const longest = Math.max(0, ...preOrder.items.map((item) => item.menuItem.prepTime));
+  return minusMinutes(bookingTime, longest);
 }

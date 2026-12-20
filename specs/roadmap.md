@@ -21,12 +21,12 @@ and merged on its own.
 - [x] `BookingService.findFreeTable` asks each table `isFree` (sequence diagram)
 - [x] If no table is free: show a message and suggest the next free time
 
-## Phase 4 — Pre-order
-- [ ] Types `PreOrder` and `OrderItem` with `total`, `subtotal` and `cookingStartTime`
-- [ ] "+" on the Menu and "Add to pre-order" on Dish details add dishes to the pre-order
-- [ ] Pre-order screen: dishes, quantities (+ / −), total in UZS, kitchen start time
-- [ ] Pre-order only when the booking is at least 2 hours from now
-- [ ] "Confirm booking": create the booking and the pre-order, send the
+## Phase 4 — Pre-order ✅
+- [x] Types `PreOrder` and `OrderItem` with `total`, `subtotal` and `cookingStartTime`
+- [x] "+" on the Menu and "Add to pre-order" on Dish details add dishes to the pre-order
+- [x] Pre-order screen: dishes, quantities (+ / −), total in UZS, kitchen start time
+- [x] Pre-order only when the booking is at least 2 hours from now
+- [x] "Confirm booking": create the booking and the pre-order, send the
       pre-order to the kitchen, show the Booking confirmed screen with a number
 
 ## Phase 5 — My Bookings

@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
@@ -12,6 +13,7 @@ import { dayLabel, formatDay, isAtLeastTwoHoursAhead, nextDays, TIMES } from "@/
 type Result = { kind: "free"; table: Table } | { kind: "none"; suggestions: string[] } | null;
 
 export default function BookTableScreen() {
+  const router = useRouter();
   const { allBookings, setDraft } = useBooking();
   const now = new Date();
   const days = nextDays(now);
@@ -117,6 +119,7 @@ export default function BookTableScreen() {
           </Text>
         </View>
       )}
+      {result?.kind === "free" && <BigButton title="Continue to pre-order" onPress={() => router.push("/pre-order")} />}
 
       {result?.kind === "none" && (
         <View style={[styles.box, styles.noneBox]}>
