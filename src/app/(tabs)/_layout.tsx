@@ -35,6 +35,11 @@ export default function TabLayout() {
         options={{ href: null, title: "Book a table", headerLeft: () => <BackButton fallback="/" /> }}
       />
       <Tabs.Screen
+        name="pre-order"
+        options={{ href: null, title: "Pre-order", headerLeft: () => <BackButton fallback="/menu" /> }}
+      />
+      <Tabs.Screen name="confirmed" options={{ href: null, title: "Booking confirmed" }} />
+      <Tabs.Screen
         name="dish/[id]"
         options={{ href: null, title: "Dish details", headerLeft: () => <BackButton fallback="/menu" /> }}
       />
