@@ -8,4 +8,4 @@ Hand-drawn (photos from the notebook):
 Clean copies of the same design, used by the coding agent:
 
 - `wireframes/01-home.png` … `07-my-bookings.png`, `wireframes/user-flow.png`
-- `uml/class-diagram.png`, `uml/sequence-diagram.png`
+- `uml/class-diagram.png`

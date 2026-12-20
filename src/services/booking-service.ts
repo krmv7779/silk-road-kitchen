@@ -1,4 +1,4 @@
-// BookingService from the sequence diagram (docs/uml/sequence-diagram.png)
+// BookingService: finds free tables and creates bookings
 
 import { TABLES } from "@/data/tables";
 import { Booking, confirm, cookingStartTime, isFree, OrderItem, Table } from "@/models/types";

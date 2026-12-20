@@ -5,7 +5,7 @@ This project is built with spec-driven development.
 ## Before you do anything
 - Read `specs/mission.md`, `specs/tech-stack.md` and `specs/roadmap.md`.
 - The design is in `docs/`: wireframes in `docs/wireframes/`, the UML class
-  diagram and sequence diagram in `docs/uml/`. Follow them.
+  diagram in `docs/uml/`. Follow them.
 
 ## Rules
 - Work on one roadmap phase at a time, on its own git branch.
