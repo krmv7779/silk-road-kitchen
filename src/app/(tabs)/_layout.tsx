@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import { Text } from "react-native";
 
+import { BackButton } from "@/components/back-button";
 import { colors } from "@/constants/theme";
 
 function TabIcon({ emoji }: { emoji: string }) {
@@ -27,6 +28,11 @@ export default function TabLayout() {
       <Tabs.Screen
         name="bookings"
         options={{ title: "My Bookings", tabBarIcon: () => <TabIcon emoji="📅" /> }}
+      />
+      {/* Hidden screens: they keep the tab bar, but have no tab of their own */}
+      <Tabs.Screen
+        name="dish/[id]"
+        options={{ href: null, title: "Dish details", headerLeft: () => <BackButton fallback="/menu" /> }}
       />
     </Tabs>
   );
