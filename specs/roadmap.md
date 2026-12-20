@@ -15,12 +15,24 @@ and merged on its own.
 - [ ] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Types `Customer`, `Table`, `Booking`, `BookingStatus` and mock tables
+- [ ] Book a table screen: date (next 7 days), time (12:00–21:00), guests (1–10),
+      name and phone, as in `docs/wireframes/04-book-a-table.png`
+- [ ] `BookingService.findFreeTable` asks each table `isFree` (sequence diagram)
+- [ ] If no table is free: show a message and suggest the next free time
 
 ## Phase 4 — Pre-order
-- [ ] TODO
+- [ ] Types `PreOrder` and `OrderItem` with `total`, `subtotal` and `cookingStartTime`
+- [ ] "+" on the Menu and "Add to pre-order" on Dish details add dishes to the pre-order
+- [ ] Pre-order screen: dishes, quantities (+ / −), total in UZS, kitchen start time
+- [ ] Pre-order only when the booking is at least 2 hours from now
+- [ ] "Confirm booking": create the booking and the pre-order, send the
+      pre-order to the kitchen, show the Booking confirmed screen with a number
 
 ## Phase 5 — My Bookings
-- [ ] TODO
+- [ ] My bookings screen: date, time, guests, table, number, status, pre-order total
+- [ ] Cancel a booking (status becomes "cancelled")
+- [ ] Empty state with a "Book a table" button
 
-Later (not planned yet): online payment, reviews, loyalty points.
+Later (not planned yet): saving bookings on the phone, online payment, reviews,
+loyalty points, a kitchen screen.
