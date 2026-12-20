@@ -17,7 +17,7 @@ export default function HomeScreen() {
         arrive.
       </Text>
       <View style={styles.buttons}>
-        <BigButton title="Book a table" onPress={() => router.push("/menu")} />
+        <BigButton title="Book a table" onPress={() => router.push("/book")} />
         <BigButton title="View menu" variant="outlined" onPress={() => router.push("/menu")} />
       </View>
     </ScrollView>

@@ -14,12 +14,12 @@ and merged on its own.
 - [x] Menu screen grouped by category, with photo, name and price in UZS
 - [x] Dish details screen
 
-## Phase 3 — Book a table
-- [ ] Types `Customer`, `Table`, `Booking`, `BookingStatus` and mock tables
-- [ ] Book a table screen: date (next 7 days), time (12:00–21:00), guests (1–10),
+## Phase 3 — Book a table ✅
+- [x] Types `Customer`, `Table`, `Booking`, `BookingStatus` and mock tables
+- [x] Book a table screen: date (next 7 days), time (12:00–21:00), guests (1–10),
       name and phone, as in `docs/wireframes/04-book-a-table.png`
-- [ ] `BookingService.findFreeTable` asks each table `isFree` (sequence diagram)
-- [ ] If no table is free: show a message and suggest the next free time
+- [x] `BookingService.findFreeTable` asks each table `isFree` (sequence diagram)
+- [x] If no table is free: show a message and suggest the next free time
 
 ## Phase 4 — Pre-order
 - [ ] Types `PreOrder` and `OrderItem` with `total`, `subtotal` and `cookingStartTime`
