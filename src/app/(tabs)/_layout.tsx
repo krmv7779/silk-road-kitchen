@@ -31,6 +31,10 @@ export default function TabLayout() {
       />
       {/* Hidden screens: they keep the tab bar, but have no tab of their own */}
       <Tabs.Screen
+        name="book"
+        options={{ href: null, title: "Book a table", headerLeft: () => <BackButton fallback="/" /> }}
+      />
+      <Tabs.Screen
         name="dish/[id]"
         options={{ href: null, title: "Dish details", headerLeft: () => <BackButton fallback="/menu" /> }}
       />
