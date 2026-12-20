@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 
 import { makeSampleBookings } from "@/data/sample-bookings";
-import { Booking, Customer, MenuItem, OrderItem } from "@/models/types";
+import { Booking, cancel, Customer, MenuItem, OrderItem } from "@/models/types";
 import { createBooking } from "@/services/booking-service";
 
 // The slot the guest has chosen on the Book a table screen
@@ -22,6 +22,7 @@ type BookingState = {
   myBookings: Booking[];
   allBookings: Booking[]; // other guests' bookings and mine, used to check free tables
   confirmBooking: () => { booking: Booking } | { error: string };
+  cancelBooking: (id: string) => void;
 };
 
 const MAX_QUANTITY = 20;
@@ -78,6 +79,11 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     return result;
   }
 
+  // Booking.cancel(): the table becomes free again
+  function cancelBooking(id: string) {
+    setMyBookings((old) => old.map((b) => (b.id === id ? cancel(b) : b)));
+  }
+
   const value: BookingState = {
     draft,
     setDraft,
@@ -87,6 +93,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     myBookings,
     allBookings,
     confirmBooking,
+    cancelBooking,
   };
 
   return <BookingContext.Provider value={value}>{children}</BookingContext.Provider>;

@@ -29,10 +29,10 @@ and merged on its own.
 - [x] "Confirm booking": create the booking and the pre-order, send the
       pre-order to the kitchen, show the Booking confirmed screen with a number
 
-## Phase 5 — My Bookings
-- [ ] My bookings screen: date, time, guests, table, number, status, pre-order total
-- [ ] Cancel a booking (status becomes "cancelled")
-- [ ] Empty state with a "Book a table" button
+## Phase 5 — My Bookings ✅
+- [x] My bookings screen: date, time, guests, table, number, status, pre-order total
+- [x] Cancel a booking (status becomes "cancelled")
+- [x] Empty state with a "Book a table" button
 
 Later (not planned yet): saving bookings on the phone, online payment, reviews,
 loyalty points, a kitchen screen.
