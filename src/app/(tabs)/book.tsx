@@ -14,7 +14,7 @@ type Result = { kind: "free"; table: Table } | { kind: "none"; suggestions: stri
 
 export default function BookTableScreen() {
   const router = useRouter();
-  const { allBookings, setDraft } = useBooking();
+  const { allBookings, draft, setDraft } = useBooking();
   const now = new Date();
   const days = nextDays(now);
 
@@ -25,6 +25,9 @@ export default function BookTableScreen() {
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result>(null);
+
+  // After a booking is confirmed the draft is cleared, so the old green box must go too
+  const showFree = result?.kind === "free" && draft !== null;
 
   const canChoose = (d: string, t: string) => isAtLeastTwoHoursAhead(d, t, now);
 
@@ -111,7 +114,7 @@ export default function BookTableScreen() {
 
       {error !== "" && <Text style={styles.error}>{error}</Text>}
 
-      {result?.kind === "free" && time && (
+      {showFree && result?.kind === "free" && time && (
         <View style={[styles.box, styles.freeBox]}>
           <Text style={styles.boxTitle}>✅ Table {result.table.number} is free</Text>
           <Text style={styles.boxText}>
@@ -119,7 +122,7 @@ export default function BookTableScreen() {
           </Text>
         </View>
       )}
-      {result?.kind === "free" && <BigButton title="Continue to pre-order" onPress={() => router.push("/pre-order")} />}
+      {showFree && <BigButton title="Continue to pre-order" onPress={() => router.push("/pre-order")} />}
 
       {result?.kind === "none" && (
         <View style={[styles.box, styles.noneBox]}>
@@ -147,7 +150,7 @@ export default function BookTableScreen() {
         </View>
       )}
 
-      {result?.kind !== "free" && <BigButton title="Check & continue" onPress={() => check()} />}
+      {!showFree && <BigButton title="Check & continue" onPress={() => check()} />}
     </ScrollView>
   );
 }

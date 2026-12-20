@@ -14,3 +14,17 @@ hour to cook. The restaurant wants a mobile app.
   few steps, clear prices in UZS. It must work on both Android and iPhone.
 - **Guests** told us: "I want to see the menu with photos and prices, pick a time,
   and know for sure that my table is booked."
+
+## How to run the app
+
+```bash
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go (Android) or the Camera app (iPhone), or press `w`
+to open the app in the browser.
+
+The design is in `docs/` (wireframes, user flow, UML), the specs are in `specs/`.
+
+![App screenshots](docs/screenshots/app.png)
